@@ -178,6 +178,27 @@ class FinalizeConfig:
         default_factory=lambda: ["amiga1200", "amigacd32", "amigacdtv", "amiga500"]
     )
     default_language: str = "En"
+
+    # Sprach-Prioritaet fuer Finalize. Die Reihenfolge IST die Prioritaet:
+    # die erste Sprache mit mindestens einem Treffer gewinnt, und alle
+    # Dateien dieser Sprache bleiben. Ein Eintrag reicht, es duerfen aber
+    # beliebig viele sein. Wer eine Sprache aus der Liste entfernt, aendert
+    # das Ergebnis bewusst: sie kann dann nur noch ueber den Fallback
+    # gewinnen (erste gefundene Sprachgruppe im Verzeichnis).
+    #
+    # Schreibweise: genau zwei Zeichen, erster Buchstabe gross, zweiter klein
+    # ("De", nicht "DE", "de" oder "deu"). Eine Datei mit "DeEn" im Namen
+    # zaehlt als De und als En.
+    #
+    # Im Retroplay-Pack kommen diese Codes tatsaechlich vor (Auswertung eines
+    # Mirror-Laufs mit 3993 Dateien, Anzahl Dateien je Sprache):
+    #   En 3281, De 280, Fr 213, It 108, Es 58, Pl 38, Dk 9, Cz 5, Se 5, Fi 4
+    # Codes mit nur ein bis drei Treffern (Nl 1, Hr 1, Gr 3) stehen hier
+    # absichtlich nicht, weil sie den Standardfall nicht abbilden.
+    #
+    # Achtung: das Pack folgt nicht durchgehend ISO 639-1 (Se statt Sv,
+    # Cz statt Cs, Dk statt Da, Gr statt El). Es gilt die Schreibweise des
+    # Servers, nicht die Norm.
     language_priority: list[str] = field(default_factory=lambda: ["De", "En", "Fr"])
     underscores_to_spaces: bool = True
 

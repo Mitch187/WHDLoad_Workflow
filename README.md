@@ -174,6 +174,18 @@ nicht: eine Datei, die gelesen werden muss, ist eine Fehlerquelle mehr.
 | Allgemein | `log_dir` | `workdir/logs` |
 | Allgemein | `archive_extension` | `.lha` |
 
+`language_priority` ist eine echte Prioritätsliste: die Reihenfolge entscheidet,
+und eine nicht genannte Sprache kann nur noch über den Fallback gewinnen (erste
+gefundene Sprachgruppe). Die Liste darf beliebig lang oder kurz sein. Die Codes
+sind zweistellig und groß-klein geschrieben (`De`, nicht `DE`); eine Datei mit
+`DeEn` zählt als Deutsch und als Englisch.
+
+Im Retroplay-Pack kommen diese Codes vor (Auswertung eines Mirror-Laufs mit 3993
+Dateien): `En` 3281, `De` 280, `Fr` 213, `It` 108, `Es` 58, `Pl` 38, `Dk` 9,
+`Cz` 5, `Se` 5, `Fi` 4. Selten (1 bis 3 Treffer): `Nl`, `Hr`, `Gr`. Das Pack
+folgt nicht durchgehend ISO 639-1 (`Se` statt `Sv`, `Cz` statt `Cs`, `Dk` statt
+`Da`, `Gr` statt `El`), es gilt die Schreibweise des Servers.
+
 ---
 
 ## Logging
